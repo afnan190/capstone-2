@@ -4,6 +4,7 @@ public class Drink {
     private Size size;
     private String flavor;
 
+    // make a new drink
     public Drink(Size size, String flavor) {
         this.size = size;
         this.flavor = flavor;
@@ -15,5 +16,16 @@ public class Drink {
 
     public String getFlavor() {
         return flavor;
+    }
+
+    // price based on size
+    public double getPrice() {
+        if (this.size == Size.SMALL)
+            return 2.00;
+        else if (this.size == Size.MEDIUM)
+            return 2.50;
+
+        // only large is left
+        return 3.00;
     }
 }
