@@ -6,12 +6,18 @@ public class Sandwich {
 
     private Size size;
     private BreadType breadType;
+    private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
 
     // make a new sandwich
     public Sandwich(Size size, BreadType breadType) {
         this.size = size;
         this.breadType = breadType;
+    }
+
+    // put meat on sandwich
+    public void addMeat(Meat meat) {
+        this.meats.add(meat);
     }
 
     // add topping, no repeats
