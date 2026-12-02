@@ -18,4 +18,30 @@ public class Meat {
     public boolean isExtra() {
         return extra;
     }
+
+    // price for this size
+    public double getPrice(Size size) {
+        double total = 0;
+        switch (size) {
+            case SMALL -> {
+                total += 1;
+                if (this.extra) {
+                    total += .5;
+                }
+            }
+            case MEDIUM -> {
+                total += 2;
+                if (this.extra) {
+                    total += 1;
+                }
+            }
+            case LARGE -> {
+                total += 3;
+                if (this.extra) {
+                    total += 1.5;
+                }
+            }
+        }
+        return total;
+    }
 }
