@@ -20,6 +20,11 @@ public class Main {
         order.addChip(chip);
         System.out.println(chip.getPrice());
 
+        // test a medium sandwich
+        Sandwich sandwich = new Sandwich(Size.MEDIUM);
+        order.addSandwich(sandwich);
+        System.out.println(sandwich.getPrice());
+
         // whole order total
         System.out.println("Total: " + order.getTotal());
     }
