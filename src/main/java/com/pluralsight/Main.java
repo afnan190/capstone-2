@@ -21,7 +21,7 @@ public class Main {
         System.out.println(chip.getPrice());
 
         // test a medium sandwich
-        Sandwich sandwich = new Sandwich(Size.MEDIUM);
+        Sandwich sandwich = new Sandwich(Size.MEDIUM, BreadType.WHITE);
         order.addSandwich(sandwich);
         System.out.println(sandwich.getPrice());
 

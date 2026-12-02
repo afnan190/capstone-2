@@ -3,14 +3,20 @@ package com.pluralsight;
 public class Sandwich {
 
     private Size size;
+    private BreadType breadType;
 
     // make a new sandwich
-    public Sandwich(Size size) {
+    public Sandwich(Size size, BreadType breadType) {
         this.size = size;
+        this.breadType = breadType;
     }
 
     public Size getSize() {
         return size;
+    }
+
+    public BreadType getBreadType() {
+        return breadType;
     }
 
     // price based on size
