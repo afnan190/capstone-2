@@ -27,5 +27,11 @@ public class Main {
 
         // whole order total
         System.out.println("Total: " + order.getTotal());
+
+        // no infinite lettuce
+        sandwich.addRegularTopping(RegularTopping.LETTUCE);
+        //we check to see if we really get it duplicated or not hence why we have it twice here!
+        sandwich.addRegularTopping(RegularTopping.LETTUCE);
+        sandwich.addRegularTopping(RegularTopping.ONIONS);
     }
 }

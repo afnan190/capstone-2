@@ -14,9 +14,14 @@ public class Sandwich {
         this.breadType = breadType;
     }
 
-    // put topping on sandwich
+    // add topping, no repeats
     public void addRegularTopping(RegularTopping regularTopping) {
-        this.regularToppings.add(regularTopping);
+        // no infinite lettuce
+        if (!this.regularToppings.contains(regularTopping)) {
+            this.regularToppings.add(regularTopping);
+        } else {
+            System.err.println("You already added: " + regularTopping);
+        }
     }
 
     public Size getSize() {
