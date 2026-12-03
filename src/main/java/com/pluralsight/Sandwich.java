@@ -6,6 +6,7 @@ public class Sandwich {
 
     private Size size;
     private BreadType breadType;
+    private boolean toasted;
     private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<Cheese> cheeses = new ArrayList<>();
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
@@ -70,12 +71,21 @@ public class Sandwich {
         }
     }
 
+    // toasted yes or no
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
+    }
+
     public Size getSize() {
         return size;
     }
 
     public BreadType getBreadType() {
         return breadType;
+    }
+
+    public boolean isToasted() {
+        return toasted;
     }
 
     // price based on size

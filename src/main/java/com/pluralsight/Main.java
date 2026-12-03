@@ -68,5 +68,9 @@ public class Main {
 
         // add a side
         steak.addSide(Side.AU_JUS);
+
+        // toast it
+        steak.setToasted(true);
+        System.out.println("Toasted? " + steak.isToasted());
     }
 }
