@@ -58,6 +58,11 @@ public class Sandwich {
             total = 8.5;
         }
 
+        // each meat prices itself
+        for (Meat m : this.meats) {
+            total += m.getPrice(this.size);
+        }
+
         return total;
     }
 }
