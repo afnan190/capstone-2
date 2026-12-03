@@ -2,7 +2,7 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
-public class Sandwich {
+public class Sandwich implements OrderItem {
 
     private Size size;
     private BreadType breadType;
@@ -89,6 +89,7 @@ public class Sandwich {
     }
 
     // price based on size
+    @Override
     public double getPrice() {
         double total = 0;
 
@@ -112,5 +113,43 @@ public class Sandwich {
         }
 
         return total;
+    }
+
+    // sandwich text for screen
+    @Override
+    public String getDescription() {
+        String text = "Sandwich: " + size + " " + breadType;
+        if (toasted) {
+            text += " (toasted)";
+        }
+
+        // list every meat
+        for (Meat m : meats) {
+            text += "\n   meat: " + m.getMeatType();
+            if (m.isExtra()) {
+                text += " (extra)";
+            }
+        }
+
+        // list every cheese
+        for (Cheese ch : cheeses) {
+            text += "\n   cheese: " + ch.getCheeseType();
+            if (ch.isExtra()) {
+                text += " (extra)";
+            }
+        }
+
+        // list the free stuff
+        for (RegularTopping r : regularToppings) {
+            text += "\n   topping: " + r;
+        }
+        for (Sauce sa : sauces) {
+            text += "\n   sauce: " + sa;
+        }
+        for (Side si : sides) {
+            text += "\n   side: " + si;
+        }
+
+        return text;
     }
 }

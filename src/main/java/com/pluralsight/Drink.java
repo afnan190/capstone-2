@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public class Drink {
+public class Drink implements OrderItem {
     private Size size;
     private String flavor;
 
@@ -19,6 +19,7 @@ public class Drink {
     }
 
     // price based on size
+    @Override
     public double getPrice() {
         if (this.size == Size.SMALL)
             return 2.00;
@@ -27,5 +28,11 @@ public class Drink {
 
         // only large is left
         return 3.00;
+    }
+
+    // drink text for screen
+    @Override
+    public String getDescription() {
+        return "Drink: " + size + " " + flavor;
     }
 }
