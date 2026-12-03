@@ -62,5 +62,11 @@ public class Main {
         // add a cheese
         steak.addCheese(new Cheese(CheeseType.SWISS, false));
         System.out.println("With swiss: " + steak.getPrice());
+
+        // add a sauce
+        steak.addSauce(Sauce.MAYO);
+
+        // add a side
+        steak.addSide(Side.AU_JUS);
     }
 }

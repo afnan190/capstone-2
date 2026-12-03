@@ -9,6 +9,8 @@ public class Sandwich {
     private ArrayList<Meat> meats = new ArrayList<>();
     private ArrayList<Cheese> cheeses = new ArrayList<>();
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
+    private ArrayList<Sauce> sauces = new ArrayList<>();
+    private ArrayList<Side> sides = new ArrayList<>();
 
     // make a new sandwich
     public Sandwich(Size size, BreadType breadType) {
@@ -47,6 +49,24 @@ public class Sandwich {
             this.regularToppings.add(regularTopping);
         } else {
             System.err.println("You already added: " + regularTopping);
+        }
+    }
+
+    // add sauce, no repeats
+    public void addSauce(Sauce sauce) {
+        if (!this.sauces.contains(sauce)) {
+            this.sauces.add(sauce);
+        } else {
+            System.err.println("You already added: " + sauce);
+        }
+    }
+
+    // add side, no repeats
+    public void addSide(Side side) {
+        if (!this.sides.contains(side)) {
+            this.sides.add(side);
+        } else {
+            System.err.println("You already added: " + side);
         }
     }
 
