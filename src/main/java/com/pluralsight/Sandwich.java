@@ -15,8 +15,15 @@ public class Sandwich {
         this.breadType = breadType;
     }
 
-    // put meat on sandwich
+    // add meat, no infinitie meat situation !
     public void addMeat(Meat meat) {
+        for (Meat m : this.meats) {
+            // same meat already on it
+            if (m.getMeatType() == meat.getMeatType()) {
+                System.err.println("You already added: " + meat.getMeatType());
+                return;
+            }
+        }
         this.meats.add(meat);
     }
 
