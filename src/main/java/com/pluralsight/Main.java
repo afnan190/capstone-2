@@ -30,8 +30,33 @@ public class Main {
 
         // no infinite lettuce
         sandwich.addRegularTopping(RegularTopping.LETTUCE);
-        //we check to see if we really get it duplicated or not hence why we have it twice here!
         sandwich.addRegularTopping(RegularTopping.LETTUCE);
         sandwich.addRegularTopping(RegularTopping.ONIONS);
+
+        // instructor's 8" price table
+        Sandwich plain = new Sandwich(Size.MEDIUM, BreadType.WHITE);
+        System.out.println("No meat: " + plain.getPrice());
+
+        Sandwich ham = new Sandwich(Size.MEDIUM, BreadType.WHITE);
+        ham.addMeat(new Meat(MeatType.HAM, false));
+        System.out.println("Ham: " + ham.getPrice());
+
+        Sandwich extraHam = new Sandwich(Size.MEDIUM, BreadType.WHITE);
+        extraHam.addMeat(new Meat(MeatType.HAM, true));
+        System.out.println("Ham with extra ham: " + extraHam.getPrice());
+
+        Sandwich hamBacon = new Sandwich(Size.MEDIUM, BreadType.WHITE);
+        hamBacon.addMeat(new Meat(MeatType.HAM, false));
+        hamBacon.addMeat(new Meat(MeatType.BACON, false));
+        System.out.println("Ham and bacon: " + hamBacon.getPrice());
+
+        // class: extra steak + ha,
+        Sandwich steak = new Sandwich(Size.MEDIUM, BreadType.WHEAT);
+        steak.addMeat(new Meat(MeatType.STEAK, true));
+        steak.addMeat(new Meat(MeatType.HAM, false));
+        System.out.println("Extra steak and salami: " + steak.getPrice());
+
+        // no infinite bacon (steak twice)
+        steak.addMeat(new Meat(MeatType.STEAK, false));
     }
 }

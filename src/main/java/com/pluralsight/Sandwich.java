@@ -58,7 +58,7 @@ public class Sandwich {
             total = 8.5;
         }
 
-        // each meat prices itself
+        // each meat price we retrieve, loop goes through every meat and adds its price
         for (Meat m : this.meats) {
             total += m.getPrice(this.size);
         }
