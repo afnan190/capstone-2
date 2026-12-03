@@ -7,22 +7,22 @@ public class Main {
 
         // test a medium drink
         Drink m = new Drink(Size.MEDIUM, "Lemonade");
-        order.addDrink(m);
+        order.addItem(m);
         System.out.println(m.getPrice());
 
         // test a large drink
         Drink l = new Drink(Size.LARGE, "Coke Zero");
-        order.addDrink(l);
+        order.addItem(l);
         System.out.println(l.getPrice());
 
         // test a bag of chips
         Chip chip = new Chip("BBQ");
-        order.addChip(chip);
+        order.addItem(chip);
         System.out.println(chip.getPrice());
 
         // test a medium sandwich
         Sandwich sandwich = new Sandwich(Size.MEDIUM, BreadType.WHITE);
-        order.addSandwich(sandwich);
+        order.addItem(sandwich);
         System.out.println(sandwich.getPrice());
 
         // whole order total
@@ -50,10 +50,10 @@ public class Main {
         hamBacon.addMeat(new Meat(MeatType.BACON, false));
         System.out.println("Ham and bacon: " + hamBacon.getPrice());
 
-        // class: extra steak + ha,
+        // extra steak + salami
         Sandwich steak = new Sandwich(Size.MEDIUM, BreadType.WHEAT);
         steak.addMeat(new Meat(MeatType.STEAK, true));
-        steak.addMeat(new Meat(MeatType.HAM, false));
+        steak.addMeat(new Meat(MeatType.SALAMI, false));
         System.out.println("Extra steak and salami: " + steak.getPrice());
 
         // no infinite bacon (steak twice)
@@ -72,5 +72,13 @@ public class Main {
         // toast it
         steak.setToasted(true);
         System.out.println("Toasted? " + steak.isToasted());
+
+        // print the whole order
+        order.addItem(steak);
+        System.out.println("--- ORDER ---");
+        for (OrderItem item : order.getItems()) {
+            System.out.println(item.getDescription());
+        }
+        System.out.println("Total: " + order.getTotal());
     }
 }
