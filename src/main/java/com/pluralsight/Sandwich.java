@@ -7,6 +7,7 @@ public class Sandwich {
     private Size size;
     private BreadType breadType;
     private ArrayList<Meat> meats = new ArrayList<>();
+    private ArrayList<Cheese> cheeses = new ArrayList<>();
     private ArrayList<RegularTopping> regularToppings = new ArrayList<>();
 
     // make a new sandwich
@@ -15,7 +16,7 @@ public class Sandwich {
         this.breadType = breadType;
     }
 
-    // add meat, no infinitie meat situation !
+    // add meat, no repeats
     public void addMeat(Meat meat) {
         for (Meat m : this.meats) {
             // same meat already on it
@@ -25,6 +26,18 @@ public class Sandwich {
             }
         }
         this.meats.add(meat);
+    }
+
+    // add cheese, no repeats
+    public void addCheese(Cheese cheese) {
+        for (Cheese ch : this.cheeses) {
+            // same cheese already on it
+            if (ch.getCheeseType() == cheese.getCheeseType()) {
+                System.err.println("You already added: " + cheese.getCheeseType());
+                return;
+            }
+        }
+        this.cheeses.add(cheese);
     }
 
     // add topping, no repeats
@@ -58,9 +71,14 @@ public class Sandwich {
             total = 8.5;
         }
 
-        // each meat price we retrieve, loop goes through every meat and adds its price
+        // each meat prices itself
         for (Meat m : this.meats) {
             total += m.getPrice(this.size);
+        }
+
+        // each cheese prices itself
+        for (Cheese ch : this.cheeses) {
+            total += ch.getPrice(this.size);
         }
 
         return total;

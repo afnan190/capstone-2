@@ -58,5 +58,9 @@ public class Main {
 
         // no infinite bacon (steak twice)
         steak.addMeat(new Meat(MeatType.STEAK, false));
+
+        // add a cheese
+        steak.addCheese(new Cheese(CheeseType.SWISS, false));
+        System.out.println("With swiss: " + steak.getPrice());
     }
 }
