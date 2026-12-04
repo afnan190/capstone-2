@@ -296,6 +296,9 @@ public class UserInterface {
 
         switch (choice) {
             case "1" -> {
+                // save the receipt file
+                ReceiptWriter receiptWriter = new ReceiptWriter();
+                receiptWriter.saveReceipt(order);
                 System.out.println("Order confirmed. Thank you!");
                 order = null;
                 return true;
