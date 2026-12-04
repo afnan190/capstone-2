@@ -60,7 +60,7 @@ public class UserInterface {
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
-                case "1" -> System.out.println("Add Sandwich coming soon.");
+                case "1" -> addSandwich();
                 case "2" -> addDrink();
                 case "3" -> addChips();
                 case "4" -> {
@@ -80,6 +80,124 @@ public class UserInterface {
                 default -> System.out.println("Please pick 0 to 4.");
             }
         }
+    }
+
+    // build one sandwich
+    private void addSandwich() {
+        System.out.println();
+        System.out.println("=== ADD SANDWICH ===");
+
+        // pick the bread
+        System.out.println("Select your bread:");
+        System.out.println("1) White");
+        System.out.println("2) Wheat");
+        System.out.println("3) Rye");
+        System.out.println("4) Wrap");
+        System.out.print("Choose: ");
+        String breadChoice = scanner.nextLine().trim();
+
+        BreadType breadType;
+        switch (breadChoice) {
+            case "1" -> breadType = BreadType.WHITE;
+            case "2" -> breadType = BreadType.WHEAT;
+            case "3" -> breadType = BreadType.RYE;
+            case "4" -> breadType = BreadType.WRAP;
+            default -> {
+                System.out.println("Not a bread, sandwich not added.");
+                return;
+            }
+        }
+
+        // pick the size
+        System.out.println("Sandwich size:");
+        System.out.println("1) 4\"");
+        System.out.println("2) 8\"");
+        System.out.println("3) 12\"");
+        System.out.print("Choose: ");
+        String sizeChoice = scanner.nextLine().trim();
+
+        Size size;
+        switch (sizeChoice) {
+            case "1" -> size = Size.SMALL;
+            case "2" -> size = Size.MEDIUM;
+            case "3" -> size = Size.LARGE;
+            default -> {
+                System.out.println("Not a size, sandwich not added.");
+                return;
+            }
+        }
+
+        Sandwich sandwich = new Sandwich(size, breadType);
+
+        // add meats until 0
+        boolean addingMeat = true;
+        while (addingMeat) {
+            System.out.println("Meat (0 when done):");
+            System.out.println("1) Steak");
+            System.out.println("2) Ham");
+            System.out.println("3) Salami");
+            System.out.println("4) Roast Beef");
+            System.out.println("5) Chicken");
+            System.out.println("6) Bacon");
+            System.out.println("0) Done");
+            System.out.print("Choose: ");
+            String meatChoice = scanner.nextLine().trim();
+
+            MeatType meatType = null;
+            switch (meatChoice) {
+                case "1" -> meatType = MeatType.STEAK;
+                case "2" -> meatType = MeatType.HAM;
+                case "3" -> meatType = MeatType.SALAMI;
+                case "4" -> meatType = MeatType.ROAST_BEEF;
+                case "5" -> meatType = MeatType.CHICKEN;
+                case "6" -> meatType = MeatType.BACON;
+                case "0" -> addingMeat = false;
+                default -> System.out.println("Please pick 0 to 6.");
+            }
+
+            // a meat was picked
+            if (meatType != null) {
+                System.out.print("Extra " + meatType + "? (y/n): ");
+                String extraAnswer = scanner.nextLine().trim();
+                boolean extra = extraAnswer.equalsIgnoreCase("y");
+                sandwich.addMeat(new Meat(meatType, extra));
+            }
+        }
+
+        // add cheeses until 0
+        boolean addingCheese = true;
+        while (addingCheese) {
+            System.out.println("Cheese (0 when done):");
+            System.out.println("1) American");
+            System.out.println("2) Provolone");
+            System.out.println("3) Cheddar");
+            System.out.println("4) Swiss");
+            System.out.println("0) Done");
+            System.out.print("Choose: ");
+            String cheeseChoice = scanner.nextLine().trim();
+
+            CheeseType cheeseType = null;
+            switch (cheeseChoice) {
+                case "1" -> cheeseType = CheeseType.AMERICAN;
+                case "2" -> cheeseType = CheeseType.PROVOLONE;
+                case "3" -> cheeseType = CheeseType.CHEDDAR;
+                case "4" -> cheeseType = CheeseType.SWISS;
+                case "0" -> addingCheese = false;
+                default -> System.out.println("Please pick 0 to 4.");
+            }
+
+            // a cheese was picked
+            if (cheeseType != null) {
+                System.out.print("Extra " + cheeseType + "? (y/n): ");
+                String extraAnswer = scanner.nextLine().trim();
+                boolean extra = extraAnswer.equalsIgnoreCase("y");
+                sandwich.addCheese(new Cheese(cheeseType, extra));
+            }
+        }
+
+        // put it in the order
+        order.addItem(sandwich);
+        System.out.println("Added: " + sandwich.getDescription());
     }
 
     // drink size and flavor
