@@ -17,7 +17,11 @@ public class ReceiptWriter {
 
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
+            writer.write("SIDE QUEST SUBS - NYC\n");
+            writer.write("========================\n");
             writer.write(order.getOrderDetails());
+            writer.write("\n========================\n");
+            writer.write("QUEST COMPLETE. +100 aura.\n");
             writer.close();
             System.out.println("Receipt saved: " + fileName);
         } catch (IOException e) {

@@ -12,6 +12,10 @@ public class UserInterface {
 
         while (running) {
             System.out.println();
+            System.out.println("=================================");
+            System.out.println("   SIDE QUEST SUBS  -  NYC");
+            System.out.println("   Every lunch is a side quest.");
+            System.out.println("=================================");
             System.out.println("=== HOME ===");
             System.out.println("1) New Order");
             System.out.println("0) Exit");
@@ -25,7 +29,7 @@ public class UserInterface {
                     orderScreen();
                 }
                 case "0" -> {
-                    System.out.println("Goodbye!");
+                    System.out.println("Logging off. See you next quest!");
                     running = false;
                 }
                 default -> System.out.println("Please pick 1 or 0.");
@@ -77,7 +81,7 @@ public class UserInterface {
                 case "0" -> {
                     // throw the order away
                     order = null;
-                    System.out.println("Order cancelled.");
+                    System.out.println("Quest abandoned. Order cancelled.");
                     ordering = false;
                 }
                 default -> System.out.println("Please pick 0 to 4.");
@@ -113,9 +117,9 @@ public class UserInterface {
 
         // pick the size
         System.out.println("Sandwich size:");
-        System.out.println("1) 4\"");
-        System.out.println("2) 8\"");
-        System.out.println("3) 12\"");
+        System.out.println("1) 4\" Side Quest");
+        System.out.println("2) 8\" Main Quest");
+        System.out.println("3) 12\" Final Boss");
         System.out.print("Choose: ");
         String sizeChoice = scanner.nextLine().trim();
 
@@ -197,6 +201,7 @@ public class UserInterface {
                 sandwich.addCheese(new Cheese(cheeseType, extra));
             }
         }
+
         // add toppings until 0
         boolean addingTopping = true;
         while (addingTopping) {
@@ -274,7 +279,7 @@ public class UserInterface {
         }
 
         // toasted or not
-        System.out.print("Would you like the sandwich toasted? (y/n): ");
+        System.out.print("Power-up: would you like it toasted? (y/n): ");
         String toastAnswer = scanner.nextLine().trim();
         sandwich.setToasted(toastAnswer.equalsIgnoreCase("y"));
 
@@ -299,7 +304,7 @@ public class UserInterface {
                 // save the receipt file
                 ReceiptWriter receiptWriter = new ReceiptWriter();
                 receiptWriter.saveReceipt(order);
-                System.out.println("Order confirmed. Thank you!");
+                System.out.println("QUEST COMPLETE. Enjoy your food!");
                 order = null;
                 return true;
             }
@@ -338,19 +343,19 @@ public class UserInterface {
         }
 
         System.out.println("Drink flavor:");
-        System.out.println("1) Lemonade");
-        System.out.println("2) Iced Tea");
-        System.out.println("3) Cola");
-        System.out.println("4) Water");
+        System.out.println("1) Egg Cream");
+        System.out.println("2) Bodega Iced Tea");
+        System.out.println("3) Dirty Soda");
+        System.out.println("4) Matcha Lemonade");
         System.out.print("Choose: ");
         String flavorChoice = scanner.nextLine().trim();
 
         String flavor;
         switch (flavorChoice) {
-            case "1" -> flavor = "Lemonade";
-            case "2" -> flavor = "Iced Tea";
-            case "3" -> flavor = "Cola";
-            case "4" -> flavor = "Water";
+            case "1" -> flavor = "Egg Cream";
+            case "2" -> flavor = "Bodega Iced Tea";
+            case "3" -> flavor = "Dirty Soda";
+            case "4" -> flavor = "Matcha Lemonade";
             default -> {
                 System.out.println("Not a flavor, drink not added.");
                 return;
@@ -368,19 +373,19 @@ public class UserInterface {
         System.out.println();
         System.out.println("=== ADD CHIPS ===");
         System.out.println("Chip type:");
-        System.out.println("1) Classic");
-        System.out.println("2) BBQ");
-        System.out.println("3) Salt and Vinegar");
-        System.out.println("4) Sour Cream and Onion");
+        System.out.println("1) Hot Honey");
+        System.out.println("2) Everything Bagel");
+        System.out.println("3) Dill Pickle");
+        System.out.println("4) Salt and Vinegar");
         System.out.print("Choose: ");
         String chipChoice = scanner.nextLine().trim();
 
         String type;
         switch (chipChoice) {
-            case "1" -> type = "Classic";
-            case "2" -> type = "BBQ";
-            case "3" -> type = "Salt and Vinegar";
-            case "4" -> type = "Sour Cream and Onion";
+            case "1" -> type = "Hot Honey";
+            case "2" -> type = "Everything Bagel";
+            case "3" -> type = "Dill Pickle";
+            case "4" -> type = "Salt and Vinegar";
             default -> {
                 System.out.println("Not a chip type, chips not added.");
                 return;
