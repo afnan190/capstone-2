@@ -53,11 +53,11 @@ Interesting Code: One List, One Loop
 Sandwiches, drinks and chips all implement the OrderItem interface, so Order keeps them in one list and totals them with one loop.
 
 ```java
-// anything you can buy
+
 public interface OrderItem {
-// how much it costs
+
 double getPrice();
-// text for the screen
+
 String getDescription();
 }
 ```
