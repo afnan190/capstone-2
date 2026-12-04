@@ -24,7 +24,7 @@ public class Sandwich implements OrderItem {
         for (Meat m : this.meats) {
             // same meat already on it
             if (m.getMeatType() == meat.getMeatType()) {
-                System.err.println("You already added: " + meat.getMeatType());
+                System.out.println("You already added: " + meat.getMeatType());
                 return;
             }
         }
@@ -36,7 +36,7 @@ public class Sandwich implements OrderItem {
         for (Cheese ch : this.cheeses) {
             // same cheese already on it
             if (ch.getCheeseType() == cheese.getCheeseType()) {
-                System.err.println("You already added: " + cheese.getCheeseType());
+                System.out.println("You already added: " + cheese.getCheeseType());
                 return;
             }
         }
@@ -49,7 +49,7 @@ public class Sandwich implements OrderItem {
         if (!this.regularToppings.contains(regularTopping)) {
             this.regularToppings.add(regularTopping);
         } else {
-            System.err.println("You already added: " + regularTopping);
+            System.out.println("You already added: " + regularTopping);
         }
     }
 
@@ -58,7 +58,7 @@ public class Sandwich implements OrderItem {
         if (!this.sauces.contains(sauce)) {
             this.sauces.add(sauce);
         } else {
-            System.err.println("You already added: " + sauce);
+            System.out.println("You already added: " + sauce);
         }
     }
 
@@ -67,7 +67,7 @@ public class Sandwich implements OrderItem {
         if (!this.sides.contains(side)) {
             this.sides.add(side);
         } else {
-            System.err.println("You already added: " + side);
+            System.out.println("You already added: " + side);
         }
     }
 
