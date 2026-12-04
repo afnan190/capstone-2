@@ -40,6 +40,17 @@ public class UserInterface {
         while (ordering) {
             System.out.println();
             System.out.println("=== ORDER ===");
+
+            // show items, newest last
+            if (order.getItems().size() == 0) {
+                System.out.println("(nothing yet)");
+            } else {
+                for (OrderItem item : order.getItems()) {
+                    System.out.println(item.getDescription());
+                }
+            }
+
+            System.out.println();
             System.out.println("1) Add Sandwich");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Chips");
@@ -52,7 +63,14 @@ public class UserInterface {
                 case "1" -> System.out.println("Add Sandwich coming soon.");
                 case "2" -> addDrink();
                 case "3" -> addChips();
-                case "4" -> System.out.println("Checkout coming soon.");
+                case "4" -> {
+                    // need at least one item
+                    if (!order.isValid()) {
+                        System.out.println("Add a sandwich, drink or chips first.");
+                    } else {
+                        System.out.println("Checkout coming soon.");
+                    }
+                }
                 case "0" -> {
                     // throw the order away
                     order = null;

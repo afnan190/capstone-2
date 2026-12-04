@@ -15,6 +15,11 @@ public class Order {
         return items;
     }
 
+    // empty orders not allowed
+    public boolean isValid() {
+        return items.size() > 0;
+    }
+
     // add up everything
     public double getTotal() {
         double total = 0;
