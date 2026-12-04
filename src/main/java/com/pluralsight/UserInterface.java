@@ -50,8 +50,8 @@ public class UserInterface {
 
             switch (choice) {
                 case "1" -> System.out.println("Add Sandwich coming soon.");
-                case "2" -> System.out.println("Add Drink coming soon.");
-                case "3" -> System.out.println("Add Chips coming soon.");
+                case "2" -> addDrink();
+                case "3" -> addChips();
                 case "4" -> System.out.println("Checkout coming soon.");
                 case "0" -> {
                     // throw the order away
@@ -62,5 +62,83 @@ public class UserInterface {
                 default -> System.out.println("Please pick 0 to 4.");
             }
         }
+    }
+
+    // drink size and flavor
+    private void addDrink() {
+        System.out.println();
+        System.out.println("=== ADD DRINK ===");
+        System.out.println("Drink size:");
+        System.out.println("1) Small");
+        System.out.println("2) Medium");
+        System.out.println("3) Large");
+        System.out.print("Choose: ");
+        String sizeChoice = scanner.nextLine().trim();
+
+        Size size;
+        switch (sizeChoice) {
+            case "1" -> size = Size.SMALL;
+            case "2" -> size = Size.MEDIUM;
+            case "3" -> size = Size.LARGE;
+            default -> {
+                System.out.println("Not a size, drink not added.");
+                return;
+            }
+        }
+
+        System.out.println("Drink flavor:");
+        System.out.println("1) Lemonade");
+        System.out.println("2) Iced Tea");
+        System.out.println("3) Cola");
+        System.out.println("4) Water");
+        System.out.print("Choose: ");
+        String flavorChoice = scanner.nextLine().trim();
+
+        String flavor;
+        switch (flavorChoice) {
+            case "1" -> flavor = "Lemonade";
+            case "2" -> flavor = "Iced Tea";
+            case "3" -> flavor = "Cola";
+            case "4" -> flavor = "Water";
+            default -> {
+                System.out.println("Not a flavor, drink not added.");
+                return;
+            }
+        }
+
+        // make it, add it
+        Drink drink = new Drink(size, flavor);
+        order.addItem(drink);
+        System.out.println("Added: " + drink.getDescription());
+    }
+
+    // pick a chip type
+    private void addChips() {
+        System.out.println();
+        System.out.println("=== ADD CHIPS ===");
+        System.out.println("Chip type:");
+        System.out.println("1) Classic");
+        System.out.println("2) BBQ");
+        System.out.println("3) Salt and Vinegar");
+        System.out.println("4) Sour Cream and Onion");
+        System.out.print("Choose: ");
+        String chipChoice = scanner.nextLine().trim();
+
+        String type;
+        switch (chipChoice) {
+            case "1" -> type = "Classic";
+            case "2" -> type = "BBQ";
+            case "3" -> type = "Salt and Vinegar";
+            case "4" -> type = "Sour Cream and Onion";
+            default -> {
+                System.out.println("Not a chip type, chips not added.");
+                return;
+            }
+        }
+
+        // make it, add it
+        Chip chip = new Chip(type);
+        order.addItem(chip);
+        System.out.println("Added: " + chip.getDescription());
     }
 }
