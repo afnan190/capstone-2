@@ -194,6 +194,86 @@ public class UserInterface {
                 sandwich.addCheese(new Cheese(cheeseType, extra));
             }
         }
+        // add toppings until 0
+        boolean addingTopping = true;
+        while (addingTopping) {
+            System.out.println("Other toppings (0 when done):");
+            System.out.println("1) Lettuce");
+            System.out.println("2) Peppers");
+            System.out.println("3) Onions");
+            System.out.println("4) Tomatoes");
+            System.out.println("5) Jalapenos");
+            System.out.println("6) Cucumbers");
+            System.out.println("7) Pickles");
+            System.out.println("8) Guacamole");
+            System.out.println("9) Mushrooms");
+            System.out.println("0) Done");
+            System.out.print("Choose: ");
+            String toppingChoice = scanner.nextLine().trim();
+
+            switch (toppingChoice) {
+                case "1" -> sandwich.addRegularTopping(RegularTopping.LETTUCE);
+                case "2" -> sandwich.addRegularTopping(RegularTopping.PEPPERS);
+                case "3" -> sandwich.addRegularTopping(RegularTopping.ONIONS);
+                case "4" -> sandwich.addRegularTopping(RegularTopping.TOMATOES);
+                case "5" -> sandwich.addRegularTopping(RegularTopping.JALAPENOS);
+                case "6" -> sandwich.addRegularTopping(RegularTopping.CUCUMBERS);
+                case "7" -> sandwich.addRegularTopping(RegularTopping.PICKLES);
+                case "8" -> sandwich.addRegularTopping(RegularTopping.GUACAMOLE);
+                case "9" -> sandwich.addRegularTopping(RegularTopping.MUSHROOMS);
+                case "0" -> addingTopping = false;
+                default -> System.out.println("Please pick 0 to 9.");
+            }
+        }
+
+        // add sauces until 0
+        boolean addingSauce = true;
+        while (addingSauce) {
+            System.out.println("Select sauces (0 when done):");
+            System.out.println("1) Mayo");
+            System.out.println("2) Mustard");
+            System.out.println("3) Ketchup");
+            System.out.println("4) Italian");
+            System.out.println("5) Thousand Island");
+            System.out.println("6) Vinaigrette");
+            System.out.println("0) Done");
+            System.out.print("Choose: ");
+            String sauceChoice = scanner.nextLine().trim();
+
+            switch (sauceChoice) {
+                case "1" -> sandwich.addSauce(Sauce.MAYO);
+                case "2" -> sandwich.addSauce(Sauce.MUSTARD);
+                case "3" -> sandwich.addSauce(Sauce.KETCHUP);
+                case "4" -> sandwich.addSauce(Sauce.ITALIAN);
+                case "5" -> sandwich.addSauce(Sauce.THOUSAND_ISLAND);
+                case "6" -> sandwich.addSauce(Sauce.VINAIGRETTE);
+                case "0" -> addingSauce = false;
+                default -> System.out.println("Please pick 0 to 6.");
+            }
+        }
+
+        // add sides until 0
+        boolean addingSide = true;
+        while (addingSide) {
+            System.out.println("Sides (0 when done):");
+            System.out.println("1) Au Jus");
+            System.out.println("2) Sauce");
+            System.out.println("0) Done");
+            System.out.print("Choose: ");
+            String sideChoice = scanner.nextLine().trim();
+
+            switch (sideChoice) {
+                case "1" -> sandwich.addSide(Side.AU_JUS);
+                case "2" -> sandwich.addSide(Side.SAUCE);
+                case "0" -> addingSide = false;
+                default -> System.out.println("Please pick 0 to 2.");
+            }
+        }
+
+        // toasted or not
+        System.out.print("Would you like the sandwich toasted? (y/n): ");
+        String toastAnswer = scanner.nextLine().trim();
+        sandwich.setToasted(toastAnswer.equalsIgnoreCase("y"));
 
         // put it in the order
         order.addItem(sandwich);
