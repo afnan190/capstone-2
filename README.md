@@ -9,7 +9,7 @@ A console app for Side Quest Subs, a NYC custom sandwich shop where every lunch 
 - No infinite lettuce: each topping can only be added once
 - Add drinks and chips
 - Checkout shows every item, its price and the total
-- Confirm saves a receipt to `receipts/` named by date and time (`yyyyMMdd-HHmmss.txt`)
+- Confirm saves a receipt to `receipts/` named by date and time
 
 ## How to run
 
