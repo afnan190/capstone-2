@@ -31,4 +31,17 @@ public class Order {
 
         return total;
     }
+
+    // every item plus total
+    public String getOrderDetails() {
+        String text = "";
+
+        for (OrderItem item : this.items) {
+            text += item.getDescription() + "\n";
+            text += "   Price: $" + String.format("%.2f", item.getPrice()) + "\n";
+        }
+
+        text += "TOTAL: $" + String.format("%.2f", getTotal());
+        return text;
+    }
 }

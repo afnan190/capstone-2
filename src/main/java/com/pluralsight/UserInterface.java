@@ -68,7 +68,10 @@ public class UserInterface {
                     if (!order.isValid()) {
                         System.out.println("Add a sandwich, drink or chips first.");
                     } else {
-                        System.out.println("Checkout coming soon.");
+                        boolean done = checkout();
+                        if (done) {
+                            ordering = false;
+                        }
                     }
                 }
                 case "0" -> {
@@ -278,6 +281,35 @@ public class UserInterface {
         // put it in the order
         order.addItem(sandwich);
         System.out.println("Added: " + sandwich.getDescription());
+    }
+
+    // show order, confirm or cancel
+    private boolean checkout() {
+        System.out.println();
+        System.out.println("=== CHECKOUT ===");
+        System.out.println(order.getOrderDetails());
+        System.out.println();
+        System.out.println("1) Confirm");
+        System.out.println("0) Cancel");
+        System.out.print("Choose: ");
+        String choice = scanner.nextLine().trim();
+
+        switch (choice) {
+            case "1" -> {
+                System.out.println("Order confirmed. Thank you!");
+                order = null;
+                return true;
+            }
+            case "0" -> {
+                System.out.println("Order cancelled.");
+                order = null;
+                return true;
+            }
+            default -> {
+                System.out.println("Please pick 1 or 0.");
+                return false;
+            }
+        }
     }
 
     // drink size and flavor
